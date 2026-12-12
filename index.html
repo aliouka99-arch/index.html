@@ -184,5 +184,5 @@ $("adminPassword").addEventListener("keydown",e=>{if(e.key==="Enter")$("adminLog
 fetchQuestions().catch(e=>{$("quizStatus").textContent="Impossible de charger les questions : "+e.message;$("quizStatus").className="error"});renderStudent();if(adminData)loadAdmin();
 })();
 </script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {})); }</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body></html>
