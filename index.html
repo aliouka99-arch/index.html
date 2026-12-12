@@ -22,6 +22,65 @@ table{font-size:9pt}
 th,td{border:1px solid #999}
 a{color:#000;text-decoration:none}
 }
+
+/* identité visuelle animée — édition 2026 */
+:root{--navy:#0b1f3a;--blue:#1769aa;--gold:#f2bd55;--paper:#f3f7fc;--line:#d9e4f0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 8% 8%,#e2edf9 0,transparent 34%),radial-gradient(ellipse at 92% 28%,#fff1d5 0,transparent 28%),var(--paper)}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,#081b33,#123f68,#1769aa,#123f68);background-size:240% 240%;animation:headerFlow 14s ease infinite;box-shadow:0 10px 30px #0b1f3a25}
+header:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;right:-120px;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;pointer-events:none}
+header .wrap{position:relative;z-index:1}
+.brand{letter-spacing:-.035em;text-shadow:0 4px 20px #0003;animation:riseIn .7s both}
+.schoolline{letter-spacing:.13em}
+.year{background:#ffffff12;backdrop-filter:blur(8px);border-color:#f2bd5580}
+nav{gap:9px}
+nav button,.navlink{transition:transform .22s ease,background .22s ease,box-shadow .22s ease,border-color .22s ease}
+nav button{border-radius:12px;background:#ffffff13}
+nav button:hover,.navlink:hover{transform:translateY(-3px);box-shadow:0 8px 18px #06172b35}
+nav button.active{box-shadow:0 5px 18px #fff3}
+main{padding-top:26px}
+.panel,.card{border:1px solid #dce6f1;border-radius:20px;box-shadow:0 8px 26px #102b460b;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.panel:hover,.card:hover{box-shadow:0 14px 34px #102b4614;border-color:#c5d8eb}
+.hero .panel:first-child{background:linear-gradient(135deg,#fff 0%,#f4f8fd 100%);position:relative;overflow:hidden}
+.hero .panel:first-child:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-70px;bottom:-95px;background:linear-gradient(135deg,#f2bd5540,#1769aa10)}
+.hero h2{letter-spacing:-.025em}
+.stat{border:1px solid #e4ebf3;background:linear-gradient(145deg,#f8fbff,#edf4fb);transition:transform .25s ease,box-shadow .25s ease}
+.stat:hover{transform:translateY(-4px);box-shadow:0 9px 18px #123f6818}
+.stat strong{color:#155b91}
+button,.btn{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:hover,.btn:hover{filter:brightness(1.04);box-shadow:0 7px 16px #102b4620}
+button:active,.btn:active{transform:scale(.97)}
+.primary{background:linear-gradient(115deg,#14558b,#237fc0);box-shadow:0 5px 13px #1769aa26}
+.gold,.navlink{background:linear-gradient(115deg,#f4c66d,#e4a93e)}
+.secondary{background:#eaf2fa}
+input,select{transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus{outline:none;border-color:#3988c5;box-shadow:0 0 0 4px #3988c51c}
+.tab:not(.hidden){animation:tabEnter .42s cubic-bezier(.2,.75,.25,1) both}
+.tab:not(.hidden)>.panel,.tab:not(.hidden)>.hero{animation:riseIn .5s both}
+.question{padding:16px 18px;border-radius:15px;background:linear-gradient(110deg,#eef5fc,#f8fbff);border-left:4px solid var(--gold);animation:questionEnter .38s ease both}
+.option{border-radius:13px;padding:13px 14px;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;animation:optionEnter .35s both}
+.option:nth-child(2){animation-delay:.04s}.option:nth-child(3){animation-delay:.08s}.option:nth-child(4){animation-delay:.12s}.option:nth-child(5){animation-delay:.16s}.option:nth-child(6){animation-delay:.2s}
+.option:hover{transform:translateX(4px);background:#eef5fc;box-shadow:0 5px 14px #123f6810}
+.option.correct{background:linear-gradient(100deg,#e4f7eb,#f5fcf7);border-color:#54ae7b;box-shadow:0 0 0 2px #54ae7b18;animation:answerPop .35s ease}
+.option.wrong{background:linear-gradient(100deg,#fff0ef,#fff8f7);border-color:#df8179;animation:answerPop .35s ease}
+.progress{height:10px;background:#e4ebf3;box-shadow:inset 0 1px 3px #102b4610}
+.progress span{background:linear-gradient(90deg,#e4a93e,#ffd77e,#e4a93e);background-size:200% 100%;border-radius:8px;transition:width .55s cubic-bezier(.2,.8,.2,1);animation:goldFlow 3s linear infinite}
+.pill{background:#eaf2fa;color:#20577f}
+.notice{border:1px solid #dbe8f4;border-radius:13px;animation:riseIn .28s ease both}
+.notice.success{border-color:#bce3ca}.notice.error{border-color:#f0c5c1}
+#quizDone .stat{animation:riseIn .45s both}
+#quizDone .stat:nth-child(2){animation-delay:.08s}#quizDone .stat:nth-child(3){animation-delay:.16s}
+footer{padding-top:30px}
+@keyframes headerFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes tabEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes questionEnter{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes optionEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes answerPop{0%{transform:scale(.985)}65%{transform:scale(1.012)}100%{transform:scale(1)}}
+@keyframes goldFlow{to{background-position:200% 0}}
+@media(max-width:700px){header{padding:20px 15px 16px}.schoolline{font-size:.72rem}.brand{max-width:95%}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}nav button,.navlink{justify-content:center;text-align:center;padding:10px 8px;font-size:.82rem;min-width:0}nav .navlink{display:flex}.panel,.card{border-radius:17px}.hero .panel:first-child{padding:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -78,7 +137,7 @@ a{color:#000;text-decoration:none}
 </section>
 </main>
 <footer>Quiz BAC Histoire-Géographie · Lycée de Niakhène · M. KA · 2026–2027</footer>
-<script src="questions.js?v=20261212"></script>
+<script src="questions.js?v=20261213"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
