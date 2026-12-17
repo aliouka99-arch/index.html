@@ -149,6 +149,8 @@ const orgs=[...new Set(E.map(e=>e[1]))];
 const O=document.createElement("select");O.id="o";O.innerHTML='<option value="">Toutes les académies / organismes</option>'+orgs.map(o=>"<option>"+o+"</option>").join("");
 A.after(O);
 Y.innerHTML='<option value="">Toutes années</option>'+[...new Set(E.map(e=>e[2]))].sort((a,b)=>b-a).map(y=>"<option>"+y+"</option>").join("");
+
+// Accès direct aux sessions anciennes : afficher les sujets BAC général de l'année demandée.
 const requestedYear=new URLSearchParams(location.search).get("annee");
 if(requestedYear && [...Y.options].some(o=>o.value===requestedYear || o.textContent===requestedYear)) Y.value=requestedYear;
 function r(){
