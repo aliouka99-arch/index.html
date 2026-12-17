@@ -1,4 +1,4 @@
-const CACHE_NAME = "bac-hg-reussite-v10";
+const CACHE_NAME = "bac-hg-reussite-v11";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./epreuves-bac.html", "./annales-bac.html", "./ressources.html", "./compositions.html", "./exercices.html", "./methodologie.html", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
@@ -10,6 +10,15 @@ self.addEventListener("activate", (event) => {
 });
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
+  const isPage = event.request.mode === "navigate" || /\\.html?$/.test(new URL(event.request.url).pathname);
+  if (isPage) {
+    event.respondWith(fetch(event.request).then((response) => {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+      return response;
+    }).catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html"))));
+    return;
+  }
   event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {
     const copy = response.clone();
     caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
