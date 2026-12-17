@@ -1,4 +1,4 @@
-const CACHE_NAME = "bac-hg-reussite-v9";
+const CACHE_NAME = "bac-hg-reussite-v10";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./epreuves-bac.html", "./annales-bac.html", "./ressources.html", "./compositions.html", "./exercices.html", "./methodologie.html", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
