@@ -137,6 +137,8 @@ const orgs=[...new Set(E.map(e=>e[1]))];
 const O=document.createElement("select");O.id="o";O.innerHTML='<option value="">Toutes les académies / organismes</option>'+orgs.map(o=>"<option>"+o+"</option>").join("");
 A.after(O);
 Y.innerHTML='<option value="">Toutes années</option>'+[...new Set(E.map(e=>e[2]))].sort((a,b)=>b-a).map(y=>"<option>"+y+"</option>").join("");
+const requestedYear=new URLSearchParams(location.search).get("annee");
+if(requestedYear && [...Y.options].some(o=>o.value===requestedYear || o.textContent===requestedYear)) Y.value=requestedYear;
 function r(){
  const q=$("q").value.toLowerCase(),d=$("d").value,t=$("t").value;
  const R=E.filter(e=>(!A.value||e[0]==A.value)&&(!O.value||e[1]==O.value)&&(!Y.value||e[2]==Y.value)
