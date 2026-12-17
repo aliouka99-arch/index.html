@@ -1,7 +1,7 @@
 {
-  "name": "Quiz BAC Histoire-Géographie",
-  "short_name": "Quiz BAC HG",
-  "description": "Quiz et révisions du programme d’histoire-géographie de Terminale au Lycée de Niakhène.",
+  "name": "BAC HG RÉUSSITE",
+  "short_name": "BAC HG RÉUSSITE",
+  "description": "Plateforme de révision en histoire-géographie du Lycée de Niakhène.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
